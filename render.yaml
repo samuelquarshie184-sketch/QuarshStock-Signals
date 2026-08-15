@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: signalcraft-pro
+    env: node
+    plan: starter # free tier, upgrade to starter for always-on
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000 # Render uses 10000 internally, but our code uses process.env.PORT
+      - key: ALPACA_API_KEY
+        sync: false # set in Render dashboard
+      - key: ALPACA_SECRET_KEY
+        sync: false
+    healthCheckPath: /api/signals/live
+    autoDeploy: true
